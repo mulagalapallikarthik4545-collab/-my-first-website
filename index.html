@@ -1,43 +1,449 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My First Website</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            background: #eaf4ff;
-            padding: 50px 15px;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Daily Planner</title>
 
-        h1 {
-            color: blue;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        p {
-            font-size: 18px;
-        }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #172033;
+}
 
-        button {
-            background: blue;
-            color: white;
-            padding: 12px 25px;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-        }
-    </style>
+header {
+    background: linear-gradient(135deg, #1d4ed8, #6366f1);
+    color: white;
+    padding: 28px 18px;
+    border-radius: 0 0 25px 25px;
+}
+
+header h1 {
+    margin: 0 0 8px;
+    font-size: 27px;
+}
+
+header p {
+    margin: 0;
+    opacity: .9;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+    padding: 18px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.stat {
+    background: white;
+    padding: 15px 8px;
+    border-radius: 13px;
+    text-align: center;
+    box-shadow: 0 2px 8px #0000000a;
+}
+
+.stat strong {
+    display: block;
+    font-size: 24px;
+    margin-top: 7px;
+    color: #2563eb;
+}
+
+.card {
+    background: white;
+    padding: 19px;
+    border-radius: 16px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 10px #0000000a;
+}
+
+h2 {
+    font-size: 19px;
+    margin-top: 0;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin: 7px 0 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    font-size: 15px;
+    background: white;
+}
+
+label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #475569;
+}
+
+button {
+    border: none;
+    border-radius: 9px;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.add-btn {
+    width: 100%;
+    color: white;
+    background: #2563eb;
+    font-size: 16px;
+}
+
+.filters {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.filter-btn {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.filter-btn.active {
+    background: #2563eb;
+    color: white;
+}
+
+.task {
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #2563eb;
+    border-radius: 11px;
+    padding: 14px;
+    margin-bottom: 11px;
+    background: white;
+}
+
+.task.done {
+    border-left-color: #16a34a;
+    opacity: .7;
+}
+
+.task.done .task-title {
+    text-decoration: line-through;
+}
+
+.task-title {
+    font-size: 16px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.task-info {
+    color: #64748b;
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+.priority {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.High { color: #dc2626; }
+.Medium { color: #d97706; }
+.Low { color: #16a34a; }
+
+.actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.done-btn {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.delete-btn {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.empty {
+    text-align: center;
+    color: #94a3b8;
+    padding: 25px 5px;
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+    padding: 20px;
+}
+</style>
 </head>
 
 <body>
-    <h1>Welcome to My Website!</h1>
 
-    <p>This is my first website created using GitHub.</p>
+<header>
+    <h1>📅 My Daily Planner</h1>
+    <p>Plan your day. Complete your goals.</p>
+    <p id="today" style="margin-top:15px;font-weight:bold"></p>
+</header>
 
-    <button onclick="alert('Welcome!')">
-        Click Me
-    </button>
+<div class="container">
+
+    <div class="stats">
+        <div class="stat">
+            Total
+            <strong id="total">0</strong>
+        </div>
+        <div class="stat">
+            Pending
+            <strong id="pending">0</strong>
+        </div>
+        <div class="stat">
+            Completed
+            <strong id="completed">0</strong>
+        </div>
+    </div>
+
+    <section class="card">
+        <h2>➕ Add New Task</h2>
+
+        <form id="taskForm">
+            <label for="taskName">Task name</label>
+            <input id="taskName" type="text"
+                placeholder="Example: Complete C programming" required>
+
+            <label for="taskDate">Date</label>
+            <input id="taskDate" type="date" required>
+
+            <label for="taskTime">Time</label>
+            <input id="taskTime" type="time">
+
+            <label for="taskCategory">Category</label>
+            <select id="taskCategory">
+                <option>College</option>
+                <option>Assignment</option>
+                <option>Study</option>
+                <option>Personal</option>
+                <option>Other</option>
+            </select>
+
+            <label for="taskPriority">Priority</label>
+            <select id="taskPriority">
+                <option>High</option>
+                <option selected>Medium</option>
+                <option>Low</option>
+            </select>
+
+            <button class="add-btn" type="submit">
+                + Save My Task
+            </button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>📋 My Schedule</h2>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="All">All</button>
+            <button class="filter-btn" data-filter="Pending">Pending</button>
+            <button class="filter-btn" data-filter="Completed">Completed</button>
+        </div>
+
+        <div id="taskList"></div>
+    </section>
+
+    <footer>
+        My Daily Planner © 2026<br>
+        Your personal task manager
+    </footer>
+
+</div>
+
+<script>
+const STORAGE_KEY = "myDailyPlannerTasks";
+
+let tasks = [];
+
+try {
+    tasks = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    if (!Array.isArray(tasks)) tasks = [];
+} catch (error) {
+    tasks = [];
+}
+
+let currentFilter = "All";
+
+const form = document.getElementById("taskForm");
+const taskList = document.getElementById("taskList");
+
+function saveTasks() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function updateDate() {
+    document.getElementById("today").textContent =
+        new Date().toLocaleDateString("en-IN", {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+        });
+}
+
+function updateStats() {
+    document.getElementById("total").textContent = tasks.length;
+    document.getElementById("pending").textContent =
+        tasks.filter(t => !t.done).length;
+    document.getElementById("completed").textContent =
+        tasks.filter(t => t.done).length;
+}
+
+function renderTasks() {
+    updateStats();
+
+    let visibleTasks = tasks.filter(task => {
+        if (currentFilter === "Pending") return !task.done;
+        if (currentFilter === "Completed") return task.done;
+        return true;
+    });
+
+    visibleTasks.sort((a, b) =>
+        (a.date + a.time).localeCompare(b.date + b.time)
+    );
+
+    if (visibleTasks.length === 0) {
+        taskList.innerHTML =
+            '<div class="empty">No tasks here yet. Add a new task!</div>';
+        return;
+    }
+
+    taskList.innerHTML = visibleTasks.map(task => `
+        <div class="task ${task.done ? "done" : ""}">
+            <div class="task-title">${escapeHTML(task.title)}</div>
+
+            <div class="task-info">
+                📅 ${escapeHTML(task.date)}
+                ${task.time ? " | 🕒 " + escapeHTML(task.time) : ""}
+                <br>
+                📁 ${escapeHTML(task.category)}
+            </div>
+
+            <div class="priority ${escapeHTML(task.priority)}">
+                ${escapeHTML(task.priority)} Priority
+            </div>
+
+            <div class="actions">
+                <button class="done-btn"
+                    onclick="toggleTask('${task.id}')">
+                    ${task.done ? "Undo" : "✓ Complete"}
+                </button>
+
+                <button class="delete-btn"
+                    onclick="deleteTask('${task.id}')">
+                    Delete
+                </button>
+            </div>
+        </div>
+    `).join("");
+}
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const title = document.getElementById("taskName").value.trim();
+    const date = document.getElementById("taskDate").value;
+    const time = document.getElementById("taskTime").value;
+    const category = document.getElementById("taskCategory").value;
+    const priority = document.getElementById("taskPriority").value;
+
+    if (!title || !date) return;
+
+    tasks.push({
+        id: Date.now().toString() + Math.random().toString(16).slice(2),
+        title,
+        date,
+        time,
+        category,
+        priority,
+        done: false
+    });
+
+    saveTasks();
+    form.reset();
+    document.getElementById("taskDate").value =
+        new Date().toLocaleDateString("en-CA");
+
+    currentFilter = "All";
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === "All");
+    });
+
+    renderTasks();
+});
+
+function toggleTask(id) {
+    tasks = tasks.map(task =>
+        task.id === id ? {...task, done: !task.done} : task
+    );
+    saveTasks();
+    renderTasks();
+}
+
+function deleteTask(id) {
+    if (!confirm("Are you sure you want to delete this task?")) return;
+
+    tasks = tasks.filter(task => task.id !== id);
+    saveTasks();
+    renderTasks();
+}
+
+document.querySelectorAll(".filter-btn").forEach(button => {
+    button.addEventListener("click", function() {
+        currentFilter = this.dataset.filter;
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        this.classList.add("active");
+        renderTasks();
+    });
+});
+
+document.getElementById("taskDate").value =
+    new Date().toLocaleDateString("en-CA");
+
+updateDate();
+renderTasks();
+</script>
+
 </body>
 </html>
+
 
